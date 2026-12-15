@@ -49,25 +49,25 @@ export default function UpdateGate({ children }: { children: React.ReactNode }) 
                     <View style={styles.sheet}>
                         <Text style={styles.icon}>🌙</Text>
                         <Text style={styles.title}>
-                            {forced ? 'Güncelleme gerekli' : 'Yeni sürüm hazır'}
+                            {forced ? 'Update required' : 'New version available'}
                         </Text>
                         <Text style={styles.body}>
                             {forced
-                                ? 'Zenly Sleep’i kullanmaya devam etmek için uygulamayı güncellemen gerekiyor.'
-                                : 'Daha iyi bir deneyim için yeni sürüme geçebilirsin.'}
+                                ? 'Please update the app to keep using Zenly Sleep.'
+                                : 'Update now for a better experience.'}
                         </Text>
                         <Text style={styles.versions}>
-                            Yüklü sürüm {currentVersion}
-                            {result?.latestVersion ? `  ·  Yeni sürüm ${result.latestVersion}` : ''}
+                            Installed {currentVersion}
+                            {result?.latestVersion ? `  ·  Latest ${result.latestVersion}` : ''}
                         </Text>
 
                         <TouchableOpacity style={styles.primaryBtn} onPress={openStore} activeOpacity={0.85}>
-                            <Text style={styles.primaryText}>Şimdi güncelle</Text>
+                            <Text style={styles.primaryText}>Update now</Text>
                         </TouchableOpacity>
 
                         {!forced && (
                             <TouchableOpacity onPress={() => setDismissed(true)} activeOpacity={0.7}>
-                                <Text style={styles.laterText}>Daha sonra</Text>
+                                <Text style={styles.laterText}>Later</Text>
                             </TouchableOpacity>
                         )}
                     </View>
