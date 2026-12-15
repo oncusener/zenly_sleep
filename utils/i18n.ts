@@ -13,6 +13,8 @@ import { getLocales } from 'expo-localization';
  */
 const en = {
     saveMix: 'Save new mix',
+    saveAsNewMix: '+ Save as new mix',
+    tabSleep: 'SLEEP',
     nameMix: 'Name your current mix',
     cancel: 'Cancel',
     cancelTimer: 'Cancel — {time}',
@@ -53,6 +55,8 @@ export type TranslationKey = keyof typeof en;
 
 const ru: Record<TranslationKey, string> = {
     saveMix: 'Сохранить микс',
+    saveAsNewMix: '+ Сохранить как новый микс',
+    tabSleep: 'СОН',
     nameMix: 'Назовите текущий микс',
     cancel: 'Отмена',
     cancelTimer: 'Отмена — {time}',
@@ -91,6 +95,8 @@ const ru: Record<TranslationKey, string> = {
 
 const ja: Record<TranslationKey, string> = {
     saveMix: 'ミックスを保存',
+    saveAsNewMix: '+ 新しいミックスとして保存',
+    tabSleep: 'スリープ',
     nameMix: 'ミックスに名前を付ける',
     cancel: 'キャンセル',
     cancelTimer: 'キャンセル — {time}',
@@ -129,6 +135,8 @@ const ja: Record<TranslationKey, string> = {
 
 const es: Record<TranslationKey, string> = {
     saveMix: 'Guardar mezcla',
+    saveAsNewMix: '+ Guardar como nueva mezcla',
+    tabSleep: 'DORMIR',
     nameMix: 'Nombre de la mezcla',
     cancel: 'Cancelar',
     cancelTimer: 'Cancelar — {time}',

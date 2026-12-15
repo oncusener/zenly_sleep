@@ -475,7 +475,7 @@ function SleepScreen() {
             ) : (
                 <View style={s.bottomBar}>
                     <TouchableOpacity style={s.saveNewBtn} onPress={() => setSaveModalVisible(true)} activeOpacity={0.8}>
-                        <Text style={s.saveNewBtnText}>+ Save as new mix</Text>
+                        <Text style={s.saveNewBtnText}>{t('saveAsNewMix')}</Text>
                     </TouchableOpacity>
                 </View>
             )}
@@ -513,7 +513,7 @@ function MainApp() {
                     name="Sleep"
                     component={SleepScreen}
                     options={{
-                        tabBarLabel: 'SLEEP',
+                        tabBarLabel: t('tabSleep'),
                         tabBarIcon: ({ color }) => <Text style={{ fontSize: 18, color }}>🌙</Text>,
                     }}
                 />
