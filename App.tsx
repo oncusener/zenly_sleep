@@ -14,6 +14,7 @@ import AdBanner from './components/AdBanner';
 import UpdateGate from './components/UpdateGate';
 import { initConsent } from './utils/consent';
 import { maybeAskForReview } from './utils/review';
+import { t, soundName } from './utils/i18n';
 import { useReviewStore } from './stores/reviewStore';
 import { s, m } from './styles/app.styles';
 import SplashScreen from './SplashScreen';
@@ -37,9 +38,9 @@ function timerLabel(minutes: number): string {
 
 /** Baslatma butonu metni: "Start 30 Minute Fade" / "Start 2 Hour Fade" */
 function timerActionLabel(minutes: number): string {
-    if (minutes < 60) return `Start ${minutes} Minute Fade`;
+    if (minutes < 60) return t('fadeMinutes', { n: minutes });
     // Sifat olarak tekil: "2 Hour Fade", "8 Hour Fade".
-    return `Start ${minutes / 60} Hour Fade`;
+    return t('fadeHours', { n: minutes / 60 });
 }
 
 /** Geri sayim: 8 saatlik secimde "480:00" yerine "7:59:58". */
@@ -91,11 +92,11 @@ function SaveMixModal({
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <View style={m.overlay}>
                 <View style={m.sheet}>
-                    <Text style={m.title}>Save new mix</Text>
-                    <Text style={m.sub}>Name your current mix</Text>
+                    <Text style={m.title}>{t('saveMix')}</Text>
+                    <Text style={m.sub}>{t('nameMix')}</Text>
                     <TextInput
                         style={m.input}
-                        placeholder="e.g. Rainy Night"
+                        placeholder={t('mixPlaceholder')}
                         placeholderTextColor="#45484f"
                         value={name}
                         onChangeText={setName}
@@ -105,10 +106,10 @@ function SaveMixModal({
                     />
                     <View style={m.row}>
                         <TouchableOpacity style={m.cancelBtn} onPress={onClose} activeOpacity={0.8}>
-                            <Text style={m.cancelText}>Cancel</Text>
+                            <Text style={m.cancelText}>{t('cancel')}</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={m.saveBtn} onPress={handleSave} activeOpacity={0.85}>
-                            <Text style={m.saveText}>Save</Text>
+                            <Text style={m.saveText}>{t('save')}</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -153,7 +154,7 @@ function SoundCard({
                             style={[s.cardNameActive, { color: accent, flex: 1 }]}
                             numberOfLines={1}
                         >
-                            {sound.name.toUpperCase()}
+                            {soundName(sound.id, sound.name).toUpperCase()}
                         </Text>
                         <Text style={[s.cardVol, { color: accent, marginRight: 8 }]}>
                             {Math.round(volume * 100)}%
@@ -209,10 +210,10 @@ function SoundCard({
             <View style={[StyleSheet.absoluteFill, { borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.38)' }]} />
             <View style={s.cardBottom}>
                 <Text style={s.cardNameInactive} numberOfLines={1}>
-                    {sound.name.toUpperCase()}
+                    {soundName(sound.id, sound.name).toUpperCase()}
                 </Text>
                 <View style={s.freeBadge}>
-                    <Text style={s.freeBadgeText}>FREE</Text>
+                    <Text style={s.freeBadgeText}>{t('free')}</Text>
                 </View>
             </View>
         </TouchableOpacity>
@@ -340,7 +341,7 @@ function SleepScreen() {
                 {/* ── SAVED MIXES ─────────────────────────────────────────────── */}
                 {savedMixes.length > 0 && (
                     <View style={s.section}>
-                        <Text style={s.sectionLabel}>SAVED MIXES</Text>
+                        <Text style={s.sectionLabel}>{t('savedMixes')}</Text>
                         <ScrollView
                             horizontal
                             showsHorizontalScrollIndicator={false}
@@ -405,10 +406,10 @@ function SleepScreen() {
 
                 <View style={s.section}>
                     <View style={s.sectionHeader}>
-                        <Text style={s.sectionLabel}>SOUNDS</Text>
+                        <Text style={s.sectionLabel}>{t('sounds')}</Text>
                         {activeSounds.length > 0 && (
                             <TouchableOpacity onPress={clearAll}>
-                                <Text style={s.clearAll}>Clear all</Text>
+                                <Text style={s.clearAll}>{t('clearAll')}</Text>
                             </TouchableOpacity>
                         )}
                     </View>
@@ -430,7 +431,7 @@ function SleepScreen() {
                 <AdBanner style={{ marginTop: 20, marginBottom: 10 }} />
 
                 <View style={s.section}>
-                    <Text style={s.sectionLabel}>SLEEP TIMER</Text>
+                    <Text style={s.sectionLabel}>{t('sleepTimer')}</Text>
                     <View style={s.timerRow}>
                         {TIMER_OPTIONS.map((min) => (
                             <TouchableOpacity
@@ -453,11 +454,11 @@ function SleepScreen() {
                     >
                         <Text style={s.startBtnText}>
                             {timerActive
-                                ? `Cancel — ${countdownLabel(remaining)}`
+                                ? t('cancelTimer', { time: countdownLabel(remaining) })
                                 : timerActionLabel(sleepTimer)}
                         </Text>
                     </TouchableOpacity>
-                    {timerActive && <Text style={s.fadeNote}>AUTOMATIC FADE-OUT ENABLED</Text>}
+                    {timerActive && <Text style={s.fadeNote}>{t('fadeEnabled')}</Text>}
                 </View>
             </ScrollView>
 

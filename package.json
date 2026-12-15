@@ -24,6 +24,7 @@
     "expo-constants": "~55.0.14",
     "expo-dev-client": "~55.0.24",
     "expo-linear-gradient": "~55.0.13",
+    "expo-localization": "~55.0.19",
     "expo-modules-core": "~55.0.22",
     "expo-status-bar": "~55.0.5",
     "expo-store-review": "~55.0.18",

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { t } from './utils/i18n';
 import {
     View,
     Text,
@@ -104,7 +105,7 @@ export default function SplashScreen({ onFinish }: Props) {
 
             <Animated.View style={{ opacity: textOpacity, alignItems: 'center' }}>
                 <Text style={styles.wordmark}>ZENLY SLEEP</Text>
-                <Text style={styles.tagline}>Sound · Rest · Restore</Text>
+                <Text style={styles.tagline}>{t('tagline')}</Text>
             </Animated.View>
 
             <Animated.View style={[styles.dotsRow, { opacity: textOpacity }]}>

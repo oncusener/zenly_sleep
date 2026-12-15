@@ -71,19 +71,20 @@
         }
       ],
       [
-      "expo-build-properties",
-      {
-        "ios": {
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.1"
+          }
+        }
+      ],
+      [
+        "./plugins/withPodMinDeploymentTarget",
+        {
           "deploymentTarget": "15.1"
         }
-      }
-    ],
-    [
-      "./plugins/withPodMinDeploymentTarget",
-      {
-        "deploymentTarget": "15.1"
-      }
-    ]
+      ],
+      "expo-localization"
     ]
   }
 }

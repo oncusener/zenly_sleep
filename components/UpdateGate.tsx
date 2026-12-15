@@ -3,6 +3,7 @@ import {
     View, Text, Modal, TouchableOpacity, StyleSheet, Linking, BackHandler, Platform,
 } from 'react-native';
 import { checkForUpdate, currentVersion, UpdateCheckResult } from '../utils/versionCheck';
+import { t } from '../utils/i18n';
 
 const COLORS = {
     BACKGROUND: '#0D1019',
@@ -49,25 +50,25 @@ export default function UpdateGate({ children }: { children: React.ReactNode }) 
                     <View style={styles.sheet}>
                         <Text style={styles.icon}>🌙</Text>
                         <Text style={styles.title}>
-                            {forced ? 'Update required' : 'New version available'}
+                            {forced ? t('updateRequired') : t('updateAvailable')}
                         </Text>
                         <Text style={styles.body}>
                             {forced
-                                ? 'Please update the app to keep using Zenly Sleep.'
-                                : 'Update now for a better experience.'}
+                                ? t('updateForcedBody')
+                                : t('updateOptionalBody')}
                         </Text>
                         <Text style={styles.versions}>
-                            Installed {currentVersion}
-                            {result?.latestVersion ? `  ·  Latest ${result.latestVersion}` : ''}
+                            {t('installed')} {currentVersion}
+                            {result?.latestVersion ? `  ·  ${t('latest')} ${result.latestVersion}` : ''}
                         </Text>
 
                         <TouchableOpacity style={styles.primaryBtn} onPress={openStore} activeOpacity={0.85}>
-                            <Text style={styles.primaryText}>Update now</Text>
+                            <Text style={styles.primaryText}>{t('updateNow')}</Text>
                         </TouchableOpacity>
 
                         {!forced && (
                             <TouchableOpacity onPress={() => setDismissed(true)} activeOpacity={0.7}>
-                                <Text style={styles.laterText}>Later</Text>
+                                <Text style={styles.laterText}>{t('later')}</Text>
                             </TouchableOpacity>
                         )}
                     </View>
